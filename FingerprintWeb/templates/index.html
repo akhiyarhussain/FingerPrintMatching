@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Fingerprint Matcher Web</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f0f2f5; text-align: center; padding: 40px; }
+        .card { background: white; max-width: 500px; margin: auto; padding: 30px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        h1 { color: #1a73e8; }
+        .upload-section { margin: 20px 0; border: 1px dashed #ccc; padding: 20px; border-radius: 10px; }
+        .btn { background-color: #1a73e8; color: white; border: none; padding: 12px 24px; border-radius: 5px; cursor: pointer; font-size: 16px; width: 100%; }
+        .btn:hover { background-color: #1557b0; }
+        .result-box { margin-top: 25px; padding: 15px; border-radius: 10px; font-weight: bold; font-size: 20px; }
+        .matched { background-color: #d4edda; color: #155724; }
+        .unmatched { background-color: #f8d7da; color: #721c24; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>Fingerprint Portal</h1>
+        <form method="post" enctype="multipart/form-data">
+            <div class="upload-section">
+                <label><b>Authorized Image:</b></label><br>
+                <input type="file" name="file1" required>
+            </div>
+            <div class="upload-section">
+                <label><b>Live Scan:</b></label><br>
+                <input type="file" name="file2" required>
+            </div>
+            <button type="submit" class="btn">Compare Now</button>
+        </form>
+
+        {% if result %}
+            <div class="result-box {% if 'MATCHED' in result and 'NOT' not in result %}matched{% else %}unmatched{% endif %}">
+                Result: {{ result }} <br>
+                <small>Confidence Score: {{ score }}</small>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
